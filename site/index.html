@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ready Queue • CPU scheduling lab</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<header><div class="brand"><i></i> Ready Queue</div><a href="https://github.com/Vardan1022/ready-queue">Source on GitHub ↗</a></header>
+<main>
+  <div class="intro">
+    <div><p class="label">OPERATING SYSTEMS &nbsp; / &nbsp; SINGLE CPU</p>
+    <h1>Who runs next?</h1>
+    <p>Change the workload and compare four scheduling policies in ticks.</p></div>
+    <button id="share">Copy experiment link</button>
+  </div>
+  <div class="layout">
+    <aside>
+      <h2>Workload</h2>
+      <label for="preset">Example</label>
+      <select id="preset"><option>Short jobs arrive late</option><option>All at once</option><option>Idle gaps</option><option disabled>Custom workload</option></select>
+      <table><thead><tr><th>Job</th><th>Arrival</th><th>Burst</th><th></th></tr></thead><tbody id="inputs"></tbody></table>
+      <button id="add">+ Add process</button>
+      <label for="quantum">Round robin quantum</label>
+      <input type="number" min="1" max="99" id="quantum" value="2">
+      <p id="error" role="alert"></p>
+    </aside>
+    <div id="results">
+      <section>
+        <div class="line"><h2>CPU timeline</h2><span class="label" id="length"></span></div>
+        <div id="tracks"></div>
+        <p class="small">Wait is the average across jobs. Select a policy to inspect it. Each block shows uninterrupted CPU time or one round robin turn.</p>
+      </section>
+      <section>
+        <div class="line"><h2 id="detail"></h2><button id="export">Export CSV ↓</button></div>
+        <p id="rule"></p>
+        <div class="scroll"><table><thead><tr><th>Job</th><th>Finish</th><th>Wait</th><th>Response</th><th>Turnaround</th></tr></thead>
+        <tbody id="metrics"></tbody></table></div>
+        <details><summary>How are these numbers calculated?</summary>
+        <p>Turnaround = finish − arrival. Wait = turnaround − burst. Response = first start − arrival. Each job has one CPU burst. Switching jobs takes zero ticks.</p>
+        <p id="trace"></p></details>
+      </section>
+    </div>
+  </div>
+</main>
+<footer>Ready Queue &nbsp; / &nbsp; Vardan <a href="https://github.com/Vardan1022/ready-queue/issues">Report a discrepancy ↗</a></footer>
+</body>
+</html>
